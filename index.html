@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee vending simulation</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <!-- Favicon -->
+      <link rel="icon" type="image/x-icon" href="images/logo.png">
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Epilogue:ital,wght@0,100..900;1,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Kumbh+Sans:wght,YOPQ@100..900,300&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Lexend+Deca:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Parkinsans:wght@300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+    <!-- awesome icon cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <section>
+        <div class="left_side">
+            <div class="logo">
+                <img src="images/logo.png" alt="">
+            </div>
+            <div class="control_choice_container">
+                <!--  -->
+            </div>
+            <div class="cup_container">
+                <div class="cup"></div>
+            </div>
+        </div>
+        <div class="right_side">
+            <div class="display_choice_price">
+                <input type="number" readonly maxlength="3">
+            </div>
+            <div class="controle_price">
+                <audio class="beep-sound" src="sounds/beep.mp3"></audio>
+                <button onclick="priceNum(this)">1</button>
+                <button onclick="priceNum(this)">2</button>
+                <button onclick="priceNum(this)">3</button>
+                <button onclick="priceNum(this)">4</button>
+                <button onclick="priceNum(this)">5</button>
+                <button onclick="priceNum(this)">6</button>
+                <button onclick="priceNum(this)">7</button>
+                <button onclick="priceNum(this)">8</button>
+                <button onclick="priceNum(this)">9</button>
+                <button onclick="priceNum(this)">0</button>
+                <div class="two_btns">
+                    <button onclick="reset()"></button>
+                    <button onclick="confirm()"></button>
+                </div>
+            </div>
+            <div class="r">
+
+            </div>
+        </div>
+    </section>
+    <footer>
+            <h5 class="my-tag">Powered by <span>Younes AMAZZAL</span></h5>
+            <div>
+                <a target="_blank" href="https://github.com/YounesAmazzalOriginal">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                <a target="_blank" href="https://linkedin.com/in/younes-amazzal-3152042b0/">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
+            </div>
+        </footer>
+</body>
+</html>

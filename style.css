@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box; /* Prevents resizing issues */
+    font-family: 'DotGothic16', sans-serif;
+}
+
+button{
+    cursor: pointer;
+}
+
+button, input{
+    border: 0;
+    outline: 0;
+}
+
+::-webkit-scrollbar{
+    display: none;
+}
+
+:root {
+    --white : #e0e0e0;       
+    --black : #0d0d0d;       
+    --dark-silver : #2c2c2e; 
+    --mid-silver : #3a3a3c;  
+    --light-silver : #48484a;
+    --accent-blue : #007aff; 
+    --screen-green : #00ff41;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #1a1a1a;
+}
+
+section {
+    background-color: var(--dark-silver);
+    width: 80%;
+    height: 80%;
+    display: flex;
+    gap: 5px;
+    padding: 10px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.left_side {
+    width: 80%;
+}
+.right_side {
+    width: calc(100%-80%) !important;
+}
+
+section::after {
+    content: "";
+    background-color: var(--dark-silver);
+    opacity: 80%;
+    border-end-end-radius: 6px;
+    border-end-start-radius: 6px;
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    height: 40px;
+}
+
+.left_side {
+    background-color: var(--mid-silver);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 15px;
+}
+
+.left_side .logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.left_side .logo img {
+    width: 90px;
+}
+
+.left_side .control_choice_container {
+    background-color: var(--black);
+    height: 40%;
+    overflow-y: scroll;
+    border-radius: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 6px;
+    gap: 6px;
+}
+
+.left_side .control_choice_container button {
+    background-color: var(--light-silver);
+    color: var(--white);
+    border: 1px solid transparent; /* Constant border prevents resizing */
+    flex: 1 1 calc(50% - 6px);
+    width: 30px;
+    height: 40px;
+    border-radius: 5px;
+    text-align: start;
+    padding-left: 15px;
+    font-size: 11px;
+    transition: all 0.3s;
+
+    position: relative;
+}
+.left_side .control_choice_container button .price-span {
+    text-decoration: underline;
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+}
+
+@media screen and (max-width : 700px){
+    .left_side .control_choice_container button {
+        min-width: 100%;
+    }
+}
+
+.left_side .control_choice_container button.active {
+    background-color: transparent;
+    border: 1px solid var(--white);
+    color: var(--white);
+}
+
+/* --- YOUR ORIGINAL CUP DESIGN: UNTOUCHED --- */
+.left_side .cup_container {
+    background-color: var(--black);
+    height: 100px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.left_side .cup_container::after{
+    content : "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    opacity: 5%;
+    width: 90%;
+    height: 50%;
+    border-radius: 100% 100% 0 0;
+}
+
+.left_side .cup_container .cup {
+    background-color: #fff6f5; /* Your original white */
+    width: 40px;
+    height: 70%;
+    border-radius: 0 0 5px 5px ;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0px;
+    opacity: 0;
+    transition: all 0.7s;
+}
+.left_side .cup_container .cup.ready{
+    opacity: 1;
+}
+.left_side .cup_container .cup::after{
+    content: "";
+    background-color: orange;
+    position: absolute;
+    top: 20%;
+    width: 100%;
+    height: 30px;
+}
+
+.left_side .cup_container .cup::before{
+    content: "";
+    background-color: #fff6f5;
+    border-bottom-left-radius: 100%;
+    border-bottom-right-radius: 100%;
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120%;
+    height: 7px;
+}
+/* --- END OF CUP DESIGN --- */
+
+.right_side {
+    background-color: var(--mid-silver);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+}
+
+.right_side .display_choice_price {
+    background-color: var(--black);
+    height: 40px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--light-silver);
+}
+
+.right_side .display_choice_price input{
+    background: transparent;
+    color: var(--screen-green);
+    font-size: 17px;
+    text-align: center;
+    width: 90%;
+}
+
+.right_side .controle_price {
+    background-color: var(--dark-silver);
+    border-radius: 11px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    gap: 7px;
+}
+
+.right_side .controle_price button {
+    background-color: white;
+    height: 20px;
+    max-width: 37px;
+    flex: 1 1 calc(100% / 3 - 6px);
+    border-radius: 4px;
+}
+
+.right_side .controle_price .two_btns {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.right_side .controle_price .two_btns button:first-child{
+    background-color: #d31d17;
+    color: white;
+}
+
+.right_side .controle_price .two_btns button:last-child{
+    background-color: #2e7d32;
+    color: white;
+}
+
+.right_side .r {
+    background-color: var(--black);
+    color: var(--screen-green);
+    text-shadow: 0 0 5px var(--screen-green);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 50px;
+    border-radius: 5px;
+    font-size: 15px;
+    text-align: center;
+}
+
+
+
+footer {
+    z-index: 10;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+footer h5 {
+    letter-spacing: 1px;
+    font-weight: 100;
+    cursor: default;
+}
+footer h5 span {
+    text-decoration: underline;
+}
+
+footer div a{
+    text-decoration: none;
+    color: white;
+}
